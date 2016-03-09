@@ -9,11 +9,11 @@ raise NotFoundException(detail="A post with this id could not be found", code=12
 
 The following exceptions are currently available and result in different HTTP status codes as defined in HTTP standard.
 
-BadRequestException - represents a Bad Request exception (HTTP 400)
-UnauthorizedException - represents a Unauthorized exception (HTTP 401)
-ForbiddenException - represents a Forbidden exception (HTTP 403)
-NotFoundException - represents a not found exception (HTTP 404)
-InternalServerErrorException - represents a Internal Server Error exception (HTTP 500)
+* **BadRequestException** - represents a Bad Request exception (HTTP 400)
+* **UnauthorizedException** - represents a Unauthorized exception (HTTP 401)
+* **ForbiddenException** - represents a Forbidden exception (HTTP 403)
+* **NotFoundException** - represents a not found exception (HTTP 404)
+* **InternalServerErrorException** - represents a Internal Server Error exception (HTTP 500)
 
 You can also create your own custom JanusExceptions by extending JanusException like this:
 ```python
