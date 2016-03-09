@@ -1,7 +1,7 @@
-xamoom-janus uses message classes to define how objects and their attributes and relationships are mapped to json:api messages. So you have to write a message class that extends janus.DataMessage for every object you want to use in your API.
-Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example) to see this in context with the other parts of janus.
+xamoom-janus uses message classes to define how objects and their attributes and relationships are mapped to json:api messages. So you have to write a message class, that extends janus.DataMessage for every object you want to use in your API.
+Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example) to see it in context with the other parts of janus.
 
-Every DataMessage needs to have at a member called "type_name", which contains only the name of the type in json:api, and also a id member which defines the mapping to the id member in the internal object.
+Every DataMessage needs to have at a member called "type_name", which contains only the name of the type in json:api, and also a id member, which defines the mapping to the id member in the internal object.
 
 ```python
 class PostMessage(DataMessage):
@@ -10,7 +10,7 @@ class PostMessage(DataMessage):
 ```
 
 Every other member should contain an Attribute object, which defines the mapping to all the attributes and relationships of the internal object.
-To make this possible you have to initialize each Attribute with arguments:
+To make this possible, you have to initialize each Attribute with arguments:
 * **value_type** - The type of this attribute. So this can either be simple built-in Python types like int, str, long, float, which would result in json:api attributes, or another message class, which would result in a json:api relationship.
 * **name** - This will be the name of this attribute or relationship in the json:api message.
 * **mapping** - The attribute of the Python object, that will be mapped, containing the value for this json:api message attribute. 
@@ -19,7 +19,7 @@ To make this possible you have to initialize each Attribute with arguments:
 * **read_only** - A boolean flag that defines if this attribute is read only. This means on updating an object from an incoming message, janus will not write this value to the attribute of the object, keeping the value as it was. Default:False
 * **write_only** - A boolean flag that defines if this attribute is not send in responses, but will be used to update the internal Python object from an incoming message.
 
-**HINT:** You can use properties, attributes or even methods without paramters for mapping and key_mapping. Furthermore you can change this mapping path using a '.'. For example to get the id of an object stored in a property called author you can use `author.id` in key_mapping. This will first get the Author object from the author attribute and after that get the id using the id attribute of this author object.
+**HINT:** You can use properties, attributes or even methods without paramters for mapping and key_mapping. Furthermore you can chain this mapping path using a '.'. An example: To get the id of an object, stored in a property called author, you can use `author.id` in key_mapping. This will first get the Author object from the author attribute and then get the id using the id attribute of this author object.
 
 This example shows you message definitions for a Post object with a nested author object.
 ```python
