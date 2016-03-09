@@ -1,4 +1,4 @@
-This example shows howto tranfer a dummy Post object including an autor, as relation that is also included, as a valid json:api message. 
+This example shows howto tranfer a dummy Post object including an autor, as relation that is also included, as a valid json:api message and also how to retrieve a json:api message and map it back to your internal Python object.
 In this example we implement a dummy Post class and also a dummy Author class, which we want to surve via json:api.
 
 ```python
@@ -58,13 +58,8 @@ class PostMessage(DataMessage):
 Now all we havte to do is to implement a Bottle app with a GET handler as we always would add a janus jsonapi decorator and return a JanusResponse containing the Post object and the PosttMessage class. From now on Bottle takes care of the whole serving and routing and janus will take of mapping the message and returning a valid json:api message with all the data and relationships as we specified it.
 
 ```python
-@bottle.route('/posts/<entity_id>', method=['OPTIONS', 'GET'])
-@jsonapi(include_traceback_in_errors=is_debug,
-         success_status=200,
-         before_send_hook=before_send_hook,
-         error_hook=error_hook,
-         include_relationships=True,
-         options_hook=is_options_call)
+@bottle.route('/posts/<entity_id>', method=['GET'])
+@jsonapi(success_status=200,include_relationships=True)
 def get(entity_id):
     """
     Used to return a single entity.
@@ -79,4 +74,31 @@ def get(entity_id):
                         ) 
     
     return resp #simply return the message object. Janus takes care of the rest.
+```
+
+If you now call this API method it will return you a valid json:Api message and return HTTP 200 as status. This message will contain all attributes and also the Author relationship, as well as the author message in 'included', like you've specified them in the message class.
+
+Now we want to send an object to the api to for example create a new post entity. So assume that the client generated a json:api message that fits your message definition, so actually the same as the GET method returned to you, and sends it to you either to create a new post or update one.
+Because we have already implemented all the classes needed we just have to write another API method that get's the message in its body and uses janus DataMessage to map it back to your object.
+
+```python
+@bottle.route('/posts', method=['POST'])
+@jsonapi(success_status=201,include_relationships=True)
+def create():
+    #read the message body and parse it back to your message class
+    request_message = DataMessage.from_message(request.body.read(),PostMessage)
+    
+    #now create a new Post object
+    entity = Post()
+
+    #update entity attributes, according to mapping, in the Post object
+    message.update_object(entity) 
+
+    #TODO ... now you need to save your new Post object.
+    
+    # ...and finally return the saved Post object (this should contain a new id after saving)
+    return JanusResponse(
+                            data=entity,
+                            message=PostMessage
+                        ) 
 ```
