@@ -1,5 +1,5 @@
 xamoom-janus uses a decorator to turn API methods into json:api methods. You just have to add this decorator to a API method and return a JanusResponse object.
-Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example) to see this in context with the other parts of janus.
+Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example) to see it in context with the other parts of janus.
 
 The decorator accepts the following arguments:
 * **include_traceback_in_errors** - Boolean flag that tells janus, if the full exception traceback should be included in an error response or not.
