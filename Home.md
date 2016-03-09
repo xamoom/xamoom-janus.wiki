@@ -18,3 +18,7 @@ def get(entity_id):
     
     return resp #simply return the message object. Janus takes care of the rest.
 ```
+Here you can find a more detailed and complete example how to use janus with Bottle: 
+[janus Bottle example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example)
+
+Because janus is designed to be an extension to existing Python web framework this will basically work the same with other frameworks like  [CherryPy](http://www.cherrypy.org/), [WebPy](http://www.cherrypy.org/) or [Flask](http://flask.pocoo.org/).
