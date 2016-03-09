@@ -1,12 +1,12 @@
 xamoom-janus is a lightweight Python framework to easily build RESTful [json:api](http://jsonapi.org/) webservices on top of frameworks like [Bottle](http://bottlepy.org/) or [Flask](http://flask.pocoo.org/). It takes care of generating valid json:api messages from your internal python objects and also the other way around. You, as a developer, don't have to take care about rendering or parsing JSON any longer. Just work with your objects and let janus do the json:api magic.
 
-Because janus is designed to be an extension to existing Python web frameworks this will basically work the same with other frameworks than Bottle like [CherryPy](http://www.cherrypy.org/), [WebPy](http://www.cherrypy.org/) or [Flask](http://flask.pocoo.org/).
+Because janus is designed to be an extension to existing Python web frameworks, this will basically work the same with other frameworks than Bottle like [CherryPy](http://www.cherrypy.org/), [WebPy](http://www.cherrypy.org/) or [Flask](http://flask.pocoo.org/).
 
 # Installation
-Just create a subdirectory in your project folder and clone this repository into it or download the sourcecode from here as ZIIP file.
+Just create a subdirectory in your project folder and clone this repository into it or download the sourcecode from here as ZIP file.
 
 # Example using Bottle
-All you have to do is add a jsonapi decorator to your service method and let the service method return a JanusResponse object containing your python data object, or list of objects, and also your message class, that defines how your object is mapped to the json:api message.
+All you have to do is add a @jsonapi decorator to your service method. Then let it return a JanusResponse object, containing your python data object or a list of objects and also your message class, that defines how your object is mapped to the json:api message.
 
 ```python
 @bottle.route('/posts/<entity_id>', method=['GET']) #Decorator to make use of Bottle.
@@ -23,7 +23,7 @@ def get(entity_id):
     
     return resp #simply return the message object. Janus takes care of the rest.
 ```
-Here you can find a more detailed and complete example how to use janus with Bottle: 
+Here you can find a more detailed and complete example on how to use janus with Bottle: 
 [janus Bottle example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example)
 
-For detailed information on all components please use the navigation on the left.
+For detailed information on all components, please use the navigation on the left.
