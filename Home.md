@@ -3,7 +3,7 @@ xamoom-janus is a lightweight Python framework to easily build RESTful [json:api
 # Example using Bottle
 All you have to do is add a jsonapi decorator to your service method and let the service method return a JanusResponse object containing your python data object, or list of objects, and also your message class, that defines how your object is mapped to the json:api message.
 
-```
+```python
 @bottle.route('/posts/<entity_id>', method=['GET']) #Decorator to make use of Bottle.
 @jsonapi(success_status=200,include_relationships=True) #Tell xamoom-janus to make this a json:api method.
 def get(entity_id):
