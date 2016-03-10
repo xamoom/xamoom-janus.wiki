@@ -54,7 +54,7 @@ class PostMessage(DataMessage):
     author = Attribute(value_type=AuthorMessage,name='author',mapping='author',key_mapping='author.id')
     content = Attribute(value_type=str,name='content',mapping='content') 
 ```
-
+# GET-ting the data
 Now all we have to do is implement a Bottle app with a GET handler as usually but also add a janus @jsonapi decorator and return a JanusResponse containing the Post object and the PosttMessage class. From now on Bottle takes care of the entire serving and routing logic and janus will take care of mapping the message and returning a valid json:api message with all the data and relationships as we specified it.
 
 ```python
