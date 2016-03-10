@@ -26,4 +26,8 @@ def get(entity_id):
 Here you can find a more detailed and complete example on how to use janus with Bottle: 
 [janus Bottle example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example)
 
-For detailed information on all components, please use the navigation on the left.
+**More Information**
+* [A full example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example)
+* [the  @jsonapi decorator in detail](https://github.com/xamoom/xamoom-janus/wiki/jsonapi-decorator)
+* [DataMessages and Attributes](https://github.com/xamoom/xamoom-janus/wiki/DataMessages-and-Attributes)
+* [Errorhandling and Exceptions](https://github.com/xamoom/xamoom-janus/wiki/janus-exceptions)
