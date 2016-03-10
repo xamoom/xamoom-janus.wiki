@@ -1,4 +1,4 @@
-xamoom-janus uses a decorator to turn API methods into json:api methods. You just have to add this decorator to a API method and return a JanusResponse object.
+xamoom-janus uses a decorator to turn API methods into json:api methods. You just have to add this decorator to an API method and return a JanusResponse object.
 Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example) to see it in context with the other parts of janus.
 
 The decorator accepts the following arguments:
