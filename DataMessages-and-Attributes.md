@@ -1,7 +1,7 @@
 xamoom-janus uses message classes to define how objects and their attributes and relationships are mapped to json:api messages. So you have to write a message class that extends janus.DataMessage for every object you want to use in your API.
 Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle-Example) to see it in context with the other parts of janus.
 
-Every DataMessage needs to have at a member called "type_name", which contains only the name of the type in json:api, and also an id member, which defines the mapping to the id member in the internal object.
+Every DataMessage needs to have at a member called "type_name", which contains only the name of the type in json:api, also an id member, which defines the mapping to the id member in the internal object.
 
 ```python
 class PostMessage(DataMessage):
