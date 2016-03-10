@@ -1,4 +1,4 @@
-xamoom-janus takes also care of sending valid json:api error responses. So everytime an error occurs in your application, janus will automatically return an error response. To have more control about this, you can raise specific custom JanusExceptions.
+xamoom-janus takes also care of sending valid json:api error responses. Everytime an error occurs in your application, janus will automatically return an error response. To have more control about this, you can raise specific custom JanusExceptions.
 
 ```python
 from janus.exceptions import *
