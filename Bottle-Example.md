@@ -1,5 +1,5 @@
 This example shows how to transfer a dummy Post object including an autor as relationship, that is also included as a valid json:api message. You also see here how to retrieve a [json:api](http://jsonapi.org/) message and map it back to your internal Python object.
-In this example we implement a dummy Post class and a dummy Author class, which we want to surve via json:api.
+In this example we implement a dummy Post class and a dummy Author class, which we want to serve via json:api.
 
 ```python
 class Author():
