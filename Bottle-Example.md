@@ -76,7 +76,7 @@ def get(entity_id):
     return resp #simply return the message object. Janus takes care of the rest.
 ```
 
-If you now call this API method, it will return you a valid json:api message and return HTTP 200 as status. This message will contain all attributes and the Author relationship, as well as the author message in 'included', like you've specified them in the message class.
+If you now call this API method, it will return you a valid json:api message and return HTTP 200 as status. This message will contain all attributes and the Author relationship, as well as the author message in 'included', like you've specified in the message class.
 
 Now we want to send an object to the api to e.g. create a new post entity. So assume that the client generated a json:api message, that fits your message definition. This message is actually the same as the GET method returned to you.
 Because we have already implemented all the classes needed, we now just have to write another API method that gets the message in its body and uses janus DataMessage to map it back to your object.
