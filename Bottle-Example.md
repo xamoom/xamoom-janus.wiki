@@ -43,14 +43,14 @@ from janus.janus import DataMessage
 from janus.janus import Attribute
 
 class AuthorMessage(DataMessage):
-    type_name = "authors" #this will be the value of the json:api type property
-    key_id = Attribute(value_type=long,name='id',mapping='id') #this will be the value of the json:api id property
+    type_name = "authors" #this will be the value of the json:api property 'type'
+    key_id = Attribute(value_type=long,name='id',mapping='id') #this will be the value of the json:api property 'id'
     first_name = Attribute(value_type=str,name='first-name',mapping='first_name')
     last_name = Attribute(value_type=str,name='last-name',mapping='last_name')
 
 class PostMessage(DataMessage):
-    type_name = "posts" #this will be the value of the json:api type property
-    key_id = Attribute(value_type=long,name='id',mapping='id') #this will be the value of the json:api id property
+    type_name = "posts" #this will be the value of the json:api property 'type'
+    key_id = Attribute(value_type=long,name='id',mapping='id') #this will be the value of the json:api property 'id'
     author = Attribute(value_type=AuthorMessage,name='author',mapping='author',key_mapping='author.id')
     content = Attribute(value_type=str,name='content',mapping='content') 
 ```
