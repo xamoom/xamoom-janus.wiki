@@ -54,7 +54,7 @@ class PostMessage(DataMessage):
     author = Attribute(value_type=AuthorMessage,name='author',mapping='author',key_mapping='author.id')
     content = Attribute(value_type=str,name='content',mapping='content') 
 ```
-# GET-ting the data
+# Handling GET requests
 Now all we have to do is implement a Bottle app with a GET handler as usually but also add a janus @jsonapi decorator and return a JanusResponse containing the Post object and the PosttMessage class. From now on Bottle takes care of the entire serving and routing logic and janus will take care of mapping the message and returning a valid json:api message with all the data and relationships as we specified it.
 
 ```python
@@ -78,6 +78,7 @@ def get(entity_id):
 
 If you now call this API method, it will return you a valid json:api message and return HTTP 200 as status. This message will contain all attributes and the Author relationship, as well as the author message in 'included', like you've specified in the message class.
 
+# Handling POST requests
 Now we want to send an object to the api to e.g. create a new post entity. So assume that the client generated a json:api message, that fits your message definition. This message is actually the same as the GET method returned to you.
 Because we have already implemented all the classes needed, we now just have to write another API method that gets the message in its body and uses janus DataMessage to map it back to your object.
 
