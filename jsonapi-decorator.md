@@ -3,13 +3,13 @@ Take a look at [this example](https://github.com/xamoom/xamoom-janus/wiki/Bottle
 
 The decorator accepts the following arguments:
 * **include_traceback_in_errors** - Boolean flag that tells janus, if the full exception traceback should be included in an error response or not.
-* **success_status** - The HTTP status this method should return, if it there is no error.
+* **success_status** - The HTTP status this method should return, if there is is no error.
 * before_send_hook - A method that will be called right before janus returns the response. This could be used for logging for example.
-* **error_hook** - A method that will be called if an error occurs and right before janus returns the error. This could be used for logging for example.
+* **error_hook** - A method that will be called if an error occurs just right before janus returns the error. Could be used for the purposes of logging, etc.
 * **include_relationships** - Boolean flag that tells janus if relationships should be included in the response or not.
 * **cached_get_hook** - A method that could be used to check if this request with the exact same objects to return is already in cache. This would still load objects, but skip the mapping.
-* **cached_set_hook** - A method janus uses to cache already mapped responses, that later on could be reused.
-* **options_hook** - needed to determine if this is just an OPTIONS request. Ember.js for example send OPTION requests first. If this method returns true janus will only return OPTIONS not executing the methods.
+* **cached_set_hook** - A method janus uses to cache already mapped responses, that could be reused later on.
+* **options_hook** - A method to determine whether a request is just an OPTIONS request. Ember.js for example sends OPTION requests first. If this method returns true janus will only return OPTIONS not executing the methods.
 
 ## Example using alls possible arguments
 ```python
