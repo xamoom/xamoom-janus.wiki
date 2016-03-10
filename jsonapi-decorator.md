@@ -11,7 +11,7 @@ The decorator accepts the following arguments:
 * **cached_set_hook** - A method janus uses to cache already mapped responses, that could be reused later on.
 * **options_hook** - A method to determine whether a request is just an OPTIONS request. Ember.js for example sends OPTION requests first. If this method returns true janus will only return OPTIONS not executing the methods.
 
-## Example using alls possible arguments
+## Example using all possible arguments
 ```python
 ...
 @bottle.route('/_api/v2/admin/<entity_type>', method=['OPTIONS', 'POST'])
