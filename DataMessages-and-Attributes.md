@@ -19,7 +19,7 @@ To make this possible, you have to initialize each Attribute with arguments:
 * **read_only** - A boolean flag that defines if this attribute is read only. This means on updating an object from an incoming message, janus will not write this value to the attribute of the object, keeping the value as it was. Default:False
 * **write_only** - A boolean flag that defines if this attribute is not send in responses, but will be used to update the internal Python object from an incoming message.
 
-**HINT:** You can use properties, attributes or even methods without parameters for mapping and key_mapping. Furthermore, you can chain this mapping path using a '.'. An example: To get the id of an object, stored in a property called author, you can use `author.id` in key_mapping. This will first get the Author object from the author attribute and then get author's id using the id attribute of this author object.
+**HINT:** You can use properties, attributes or even methods without parameters for mapping and key_mapping. Furthermore, you can chain this mapping path using a '.' symbol. An example: To get the id of an object, stored in a property called author, you can use `author.id` in key_mapping. This will first get the Author object from the author attribute and then get author's id using the id attribute of this author object.
 
 This example shows you message definitions for a Post object with a nested author object.
 ```python
