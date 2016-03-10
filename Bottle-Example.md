@@ -30,7 +30,7 @@ class Post():
         return entity
 ```
 
-Next we have to implement message classes, which define how our Post and Author objects map to the json:api messages. These message classes have to inherit from janus.DataMessage and all attributes have to contain a janus.Attribute, which defines the actual mapping between the object attributes and the json:api message members.
+Next we have to implement message classes, which define how our Post and Author objects map to the json:api messages. These message classes have to inherit from [janus.DataMessage](https://github.com/xamoom/xamoom-janus/wiki/DataMessages-and-Attributes) and all attributes have to contain a [janus.Attribute](https://github.com/xamoom/xamoom-janus/wiki/DataMessages-and-Attributes) , which defines the actual mapping between the object attributes and the json:api message members.
 To make this possible, you have to initialize each Attribute with at least these arguments:
 * **value_type** - The type of this attribute. So this can either be simple built-in Python types like int, str, long, float, which would result in json:api attributes, or another message class, which would result in a json:api relationship.
 * **name** - This will be the name of this attribute or relationship in the json:api message.
