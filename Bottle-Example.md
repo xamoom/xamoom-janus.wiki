@@ -93,7 +93,7 @@ def create():
     entity = Post()
 
     #update entity attributes, according to mapping, in the Post object
-    message.update_object(entity) 
+    request_message.update_object(entity) 
 
     #TODO ... now you need to save your new Post object.
     
