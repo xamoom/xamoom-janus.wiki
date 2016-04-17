@@ -1,6 +1,6 @@
 xamoom-janus is a lightweight Python framework to easily build RESTful [json:api](http://jsonapi.org/) webservices on top of frameworks like [Bottle](http://bottlepy.org/) or [Flask](http://flask.pocoo.org/). It takes care of generating valid json:api messages from your internal python objects and also the other way round. You, as a developer, don't have to take care about rendering or parsing JSON any longer. Just work with your objects and let janus do the json:api magic.
 
-Because janus is designed to be an extension to existing Python web frameworks, this will basically work the same with other frameworks than Bottle like [CherryPy](http://www.cherrypy.org/), [WebPy](http://www.cherrypy.org/) or [Flask](http://flask.pocoo.org/).
+Because janus is designed to be an extension to existing Python web frameworks, this will basically work the same with other frameworks than Bottle like [CherryPy](http://www.cherrypy.org/), [Web2Py](http://web2py.com/) or [Flask](http://flask.pocoo.org/).
 
 # Installation
 Just create a subdirectory in your project folder and clone this repository into it or download the sourcecode from here as ZIP file.
